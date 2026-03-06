@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-ur="سوشل ویڈیو ڈاؤنلوڈر | Premium Social Downloader" data-en="Social Video Downloader | Premium Quality"
+        data-ar="منزّل فيديوهات مميز | Social Video Downloader"
+        data-hi="प्रीमियम सोशल वीडियो डाउनलोडर | Premium Downloader">Social Video Downloader | Premium Quality</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Jameel+Noori+Nastaleeq:wght@400;700&family=Outfit:wght@300;400;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+
+    <main class="container">
+        <div class="top-bar">
+            <div class="lang-dropdown-wrapper">
+                <i class="fa-solid fa-language lang-icon"></i>
+                <select id="langSelect" class="theme-btn lang-select" aria-label="Select Language">
+                    <option value="en">English</option>
+                    <option value="ur">اردو</option>
+                    <option value="ar">العربية</option>
+                    <option value="hi">हिन्दी</option>
+                </select>
+            </div>
+            <button id="themeToggle" class="theme-btn" aria-label="Toggle Theme" title="Toggle Dark/Light Mode">
+                <i class="fa-solid fa-moon"></i>
+            </button>
+        </div>
+        <header class="header">
+            <div class="logo">
+                <i class="fa-solid fa-cloud-arrow-down"></i>
+                <h1><span data-ur="ویڈیو" data-en="Video" data-ar="فيديو" data-hi="वीडियो">Video</span> <span
+                        data-ur="ڈاؤنلوڈر" data-en="Downloader" data-ar="تنزيل" data-hi="डाउनलोडर">Downloader</span>
+                </h1>
+            </div>
+            <p class="subtitle" data-ur="یوٹیوب، فیس بک، انسٹاگرام اور مزید سے ویڈیوز بآسانی ڈاؤنلوڈ کریں۔"
+                data-en="Easily download videos from YouTube, Facebook, Instagram, and more."
+                data-ar="قم بتنزيل مقاطع الفيديو بسهولة من يوتيوب، فيسبوك، إنستغرام، والمزيد."
+                data-hi="यूट्यूब, फेसबुक, इंस्टाग्राम और अन्य से आसानी से वीडियो डाउनलोड करें।">Easily download videos
+                from YouTube, Facebook, Instagram, and more.</p>
+
+            <div class="platform-icons">
+                <i class="fa-brands fa-youtube" style="color: #ff0000;" title="YouTube"></i>
+                <i class="fa-brands fa-instagram" style="color: #e1306c;" title="Instagram"></i>
+                <i class="fa-brands fa-tiktok" style="color: #00f2fe;" title="TikTok"></i>
+                <i class="fa-brands fa-facebook" style="color: #1877f2;" title="Facebook"></i>
+                <i class="fa-brands fa-twitter" style="color: #1da1f2;" title="Twitter"></i>
+            </div>
+        </header>
+
+        <section class="download-section glass-panel">
+            <form id="downloadForm" class="input-group">
+                <div class="input-wrapper">
+                    <i class="fa-solid fa-link link-icon"></i>
+                    <input type="url" id="videoUrl" placeholder="Paste the video link (URL) here..."
+                        data-placeholder-ur="یہاں ویڈیو کا لنک (URL) پیسٹ کریں..."
+                        data-placeholder-en="Paste the video link (URL) here..."
+                        data-placeholder-ar="الصق رابط الفيديو (URL) هنا..."
+                        data-placeholder-hi="यहां वीडियो लिंक (URL) पेस्ट करें..." required autocomplete="off">
+                </div>
+                <button type="submit" id="downloadBtn" class="btn-primary">
+                    <span class="btn-text" data-ur="تلاش کریں" data-en="Search" data-ar="بحث"
+                        data-hi="सर्च करें">Search</span>
+                    <i class="fa-solid fa-magnifying-glass btn-icon"></i>
+                    <div class="loader hidden"></div>
+                </button>
+            </form>
+            <div id="errorMessage" class="error-message hidden">
+                <i class="fa-solid fa-circle-exclamation"></i>
+                <span data-ur="براہ کرم درست لنک درج کریں۔" data-en="Please enter a valid link."
+                    data-ar="الرجاء إدخال رابط صحيح." data-hi="कृपया एक वैध लिंक दर्ज करें।">Please enter a valid
+                    link.</span>
+            </div>
+        </section>
+
+        <section id="resultSection" class="result-section hidden">
+            <div class="result-card glass-panel fade-in">
+                <div class="video-preview">
+                    <img id="videoThumb" src="" alt="Video Thumbnail">
+                    <div class="play-overlay">
+                        <i class="fa-solid fa-play"></i>
+                    </div>
+                    <span id="videoDuration" class="duration-badge"></span>
+                </div>
+
+                <div class="video-details">
+                    <h2 id="videoTitle" class="video-title"></h2>
+                    <div class="platform-badge" id="platformBadge">
+                        <i class="fa-brands fa-youtube"></i> <span id="platformName">YouTube</span>
+                    </div>
+
+                    <div class="download-options">
+                        <h3 data-ur="کوالٹی منتخب کریں:" data-en="Select Quality:" data-ar="اختر الجودة:"
+                            data-hi="गुणवत्ता चुनें:">Select
+                            Quality:</h3>
+                        <div id="formatList" class="format-list">
+                            <!-- Download buttons injected via JS -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Feature 1: How it Works Section -->
+        <section class="how-it-works glass-panel fade-in">
+            <h2 class="section-title" data-ur="طریقہ کار" data-en="How It Works" data-ar="كيف تعمل"
+                data-hi="यह कैसे काम करता है">How It Works</h2>
+            <div class="steps-container">
+                <div class="step-card">
+                    <div class="step-icon"><i class="fa-solid fa-copy"></i></div>
+                    <h3 data-ur="لنک کاپی کریں" data-en="Copy the Link" data-ar="انسخ الرابط" data-hi="लिंक कॉपी करें">
+                        Copy the Link</h3>
+                    <p data-ur="اپنی پسندیدہ ویڈیو کا لنک متعلقہ ایپ سے کاپی کریں۔"
+                        data-en="Copy the link of your favorite video from the respective app."
+                        data-ar="انسخ رابط الفيديو المفضل لديك من التطبيق المعني."
+                        data-hi="संबंधित ऐप से अपने पसंदीदा वीडियो का लिंक कॉपी करें।">Copy the link of your
+                        favorite video from the respective app.</p>
+                </div>
+                <div class="step-icon-arrow"><i class="fa-solid fa-arrow-right"></i></div>
+                <div class="step-card">
+                    <div class="step-icon"><i class="fa-solid fa-paste"></i></div>
+                    <h3 data-ur="یہاں پیسٹ کریں" data-en="Paste it Here" data-ar="الصقه هنا"
+                        data-hi="इसे यहाँ पेस्ट करें">Paste it Here</h3>
+                    <p data-ur="کاپی کیا ہوا لنک اوپر دیے گئے سرچ باکس میں پیسٹ کریں۔"
+                        data-en="Paste the copied link into the search box above."
+                        data-ar="الصق الرابط المنسوخ في مربع البحث أعلاه."
+                        data-hi="कॉपी किए गए लिंक को ऊपर दिए गए सर्च बॉक्स में पेस्ट करें।">Paste the copied link into
+                        the search
+                        box above.</p>
+                </div>
+                <div class="step-icon-arrow"><i class="fa-solid fa-arrow-right"></i></div>
+                <div class="step-card">
+                    <div class="step-icon"><i class="fa-solid fa-download"></i></div>
+                    <h3 data-ur="ڈاؤنلوڈ کریں" data-en="Download It" data-ar="قم بالتنزيل" data-hi="इसे डाउनलोड करें">
+                        Download It</h3>
+                    <p data-ur="اپنی من پسند کوالٹی منتخب کریں اور ویڈیو محفوط کریں۔"
+                        data-en="Choose your preferred quality and save the video."
+                        data-ar="اختر الجودة المفضلة واحفظ الفيديو."
+                        data-hi="अपनी पसंदीदा गुणवत्ता चुनें और वीडियो सहेजें।">Choose your preferred quality and
+                        save the video.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Feature 2: Supported Platforms Section -->
+        <section class="supported-platforms glass-panel fade-in">
+            <h2 class="section-title" data-ur="معاون پلیٹ فارمز" data-en="Supported Platforms"
+                data-ar="المنصات المدعومة" data-hi="समर्थित प्लेटफॉर्म">Supported Platforms</h2>
+            <div class="platforms-grid">
+                <div class="platform-card youtube">
+                    <i class="fa-brands fa-youtube"></i>
+                    <span>YouTube</span>
+                </div>
+                <div class="platform-card facebook">
+                    <i class="fa-brands fa-facebook"></i>
+                    <span>Facebook</span>
+                </div>
+                <div class="platform-card instagram">
+                    <i class="fa-brands fa-instagram"></i>
+                    <span>Instagram</span>
+                </div>
+                <div class="platform-card tiktok">
+                    <i class="fa-brands fa-tiktok"></i>
+                    <span>TikTok</span>
+                </div>
+                <div class="platform-card twitter">
+                    <i class="fa-brands fa-twitter"></i>
+                    <span>Twitter/X</span>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <p><span data-ur="Premium Social Media Downloader Platform &copy; 2026"
+                data-en="Premium Social Media Downloader Platform &copy; 2026"
+                data-ar="منصة تنزيل وسائط التواصل المميزة &copy; 2026"
+                data-hi="प्रीमियम सोशल मीडिया डाउनलोडर प्लेटफार्म &copy; 2026">Premium Social Media Downloader Platform
+                &copy; 2026</span> <span dir="ltr">| Developer: Ahmad Saeed Qureshi</span></p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
